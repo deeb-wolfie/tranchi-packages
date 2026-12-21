@@ -55,6 +55,13 @@ section.alt{background:var(--bg-alt);border-top:1px solid var(--line);border-bot
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
 .card h3{font-size:18px;font-weight:700;margin-bottom:8px}
 .card p{color:var(--muted);font-size:14px}
+.strat .card h3{font-size:20px}
+.subs{margin-top:14px;border-top:1px solid rgba(128,128,128,.25);padding-top:12px}
+.subs-h{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.sub{padding:8px 0 8px 12px;border-left:2px solid #D9B24C;margin-bottom:8px}
+.sub b{display:block;font-size:14px;margin-bottom:2px}
+.sub span{display:block;font-size:13px;opacity:.8;line-height:1.45}
+.mini-new{display:inline-block!important;font-size:9px!important;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:#D9B24C;color:#0A0F1A;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:2px;opacity:1!important}
 .card .icon{font-size:26px;margin-bottom:10px}
 .card.is-new{position:relative;border:2px solid var(--gold)}
 .sticker{position:absolute;top:-12px;right:-10px;background:var(--g);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:1.4px;padding:6px 12px;border-radius:999px;transform:rotate(8deg);box-shadow:0 6px 16px rgba(184,144,43,.35)}
@@ -246,7 +253,7 @@ body.notes .cn{display:block}
   <h1>The <span class="gold">AI</span> That Invests in Real Estate <span class="gold">With You</span></h1>
   <p>Tranchi runs a team of AI agents that find discounted properties, run the numbers, structure the financing, reach out to sellers, and find buyers or tenants, so you can focus on closing.</p>
   <div class="hero-chips">
-    <a class="chip" href="#strategies">8 strategies</a>
+    <a class="chip" href="#strategies">3 strategies</a>
     <a class="chip" href="#deals">3 deal categories</a>
     <a class="chip" href="#forms">7 forms of Tranchi</a>
     <a class="chip" href="#academy">1-on-1 coaching</a>
@@ -265,61 +272,41 @@ body.notes .cn{display:block}
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Strategies</div>
-      <h2>8 Ways to Make Money in Real Estate</h2>
-      <p>Tranchi finds and analyzes deals for each strategy. Your coach helps you pick the one that fits your money and goals.</p>
-    <div class="cn"><b>Say:</b> "Which of these sounds most like you: quick cash, or long-term rentals?" Their answer picks the package. Wholesaling only → Starter. Rentals or more than one strategy → Operator or Premium.</div></div>
-    <div class="grid g4">
+      <h2>3 Ways to Make Money in Real Estate</h2>
+      <p>Every deal Tranchi finds fits one of three strategies. Your coach helps you pick the one that fits your money and goals.</p>
+    <div class="cn"><b>Say:</b> "Which sounds most like you: quick cash, monthly cash flow, or building equity?" Their answer picks the package. Contract flipping only → Starter. Rentals or BRRRR → Operator or Premium. Only mention the variations if they ask or they fit the client.</div></div>
+    <div class="grid g3 strat">
       <div class="card">
         <div class="icon">📝</div>
-        <span class="tag">Low capital</span>
-        <h3>Contract Flipping</h3>
+        <span class="tag">Quick cash · Low capital</span>
+        <h3>1. Contract Flipping</h3>
         <p>Also called wholesaling. Get a property under contract at a discount, then assign the contract to a cash buyer for a fee. You never buy the house.</p>
+        <div class="subs">
+          <div class="subs-h">Variations</div>
+          <div class="sub"><b>Seller Financing <span class="mini-new">New</span></b><span>The owner acts as the bank. Lock up good terms on probate or free-and-clear homes, then assign them or keep the property.</span></div>
+        </div>
       </div>
       <div class="card">
         <div class="icon">🏠</div>
-        <span class="tag">Cash flow</span>
-        <h3>Turnkey Rentals</h3>
+        <span class="tag">Monthly cash flow</span>
+        <h3>2. Turnkey Rentals</h3>
         <p>Buy move-in-ready rentals, often Section 8, in Midwest markets with financing like DSCR loans, where the property qualifies, not your income.</p>
+        <div class="subs">
+          <div class="subs-h">Variations</div>
+          <div class="sub"><b>Internal Assignments</b><span>Lock up a rental below value, buy it with a DSCR loan and get paid the difference at closing.</span></div>
+          <div class="sub"><b>Stay-Put Leaseback <span class="mini-new">New</span></b><span>Pay a tax-behind owner's back taxes plus cash for the deed. They stay in the home as a Section 8 resident.</span></div>
+        </div>
       </div>
       <div class="card">
         <div class="icon">🔨</div>
         <span class="tag">Build equity</span>
-        <h3>BRRRR</h3>
+        <h3>3. BRRRR</h3>
         <p>Buy, Rehab, Rent, Refinance, Repeat. Buy cheap properties like tax deeds, fix them up, rent them, then refinance to pull your money back out.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🔁</div>
-        <span class="tag">Paid at closing</span>
-        <h3>Internal Assignments</h3>
-        <p>Lock up a property below value and buy it with a DSCR loan, getting paid the difference at closing while keeping the property as a rental.</p>
-      </div>
-      <div class="card is-new">
-        <span class="sticker">NEW</span>
-        <div class="icon">🤝</div>
-        <span class="tag">Owner stays home</span>
-        <h3>Stay-Put Leaseback</h3>
-        <p>Pay a tax-behind owner's back taxes plus cash for the deed. They stay in the home as a Section 8 resident, and you refinance to pull your money out.</p>
-      </div>
-      <div class="card is-new">
-        <span class="sticker">NEW</span>
-        <div class="icon">✍️</div>
-        <span class="tag">Low money down</span>
-        <h3>Seller Financing</h3>
-        <p>The owner acts as the bank. You pay a down payment and monthly payments to them, often on probate or free-and-clear properties.</p>
-      </div>
-      <div class="card is-new">
-        <span class="sticker">NEW</span>
-        <div class="icon">🏛️</div>
-        <span class="tag">Below value</span>
-        <h3>Gov-Seized Buy &amp; Hold</h3>
-        <p>Tranchi flags government-seized properties before auction. Win the bid below value, fix it up and rent it out.</p>
-      </div>
-      <div class="card is-new">
-        <span class="sticker">NEW</span>
-        <div class="icon">🛠️</div>
-        <span class="tag">Lump-sum profit</span>
-        <h3>Fix &amp; Flip</h3>
-        <p>Buy a foreclosure or distressed home below value, renovate it and sell at full market price.</p>
+        <div class="subs">
+          <div class="subs-h">Variations</div>
+          <div class="sub"><b>Gov-Seized Buy &amp; Hold <span class="mini-new">New</span></b><span>Tranchi flags government-seized properties before auction. Win the bid below value, fix it up and rent it out.</span></div>
+          <div class="sub"><b>Fix &amp; Flip <span class="mini-new">New</span></b><span>Same buy-and-rehab, but sell at full market price for a lump-sum profit instead of renting.</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -617,7 +604,7 @@ body.notes .cn{display:block}
         <div class="pkg-name">Operator</div>
         <div class="pkg-who">All strategies, all deal types, full AI power.</div>
         <div class="pkg-label">Strategies</div>
-        <ul><li>All 8 strategies</li></ul>
+        <ul><li>All 3 strategies + every variation</li></ul>
         <div class="pkg-label">Deals</div>
         <ul><li>On-market</li><li>Off-market</li><li>Motivated sellers</li></ul>
         <div class="pkg-label">Forms of Tranchi</div>
@@ -637,7 +624,7 @@ body.notes .cn{display:block}
         <div class="pkg-name">Premium</div>
         <div class="pkg-who">Everything in Operator, with more hand-holding and more AI power.</div>
         <div class="pkg-label">Strategies</div>
-        <ul><li>All 8 strategies</li></ul>
+        <ul><li>All 3 strategies + every variation</li></ul>
         <div class="pkg-label">Deals</div>
         <ul><li>All deal types</li></ul>
         <div class="pkg-label">Forms of Tranchi</div>
@@ -658,7 +645,7 @@ body.notes .cn{display:block}
         <table>
           <thead><tr><th>Compare</th><th>Starter</th><th>Operator</th><th>Premium</th></tr></thead>
           <tbody>
-            <tr><td>Strategies</td><td>Contract flipping</td><td>All 8</td><td>All 8</td></tr>
+            <tr><td>Strategies</td><td>Contract flipping</td><td>All 3 + variations</td><td>All 3 + variations</td></tr>
             <tr><td>On-market deals</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
             <tr><td>Motivated sellers</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
             <tr><td>Off-market deals</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
