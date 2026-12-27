@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-alt:#FBF8F0; --card:#FFFFFF; --soft:#F4F6FB;
+  --ink:#1A2B4A; --ink-2:#34476A; --muted:#51617F; --faint:#8FA3C2;
+  --line:#E6E9F0; --gold:#B8902B; --gold-d:#946D0F;
+  --g:linear-gradient(135deg,#B8902B,#EBCF72 50%,#B8902B);
+  --green:#12B76A; --green-bg:rgba(18,183,106,.1); --red:#D9534F;
+  --shadow:0 1px 2px rgba(26,43,74,.04),0 8px 24px rgba(26,43,74,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55}
+h1,h2,h3,.logo,.pkg-name{font-family:'General Sans','DM Sans',sans-serif;letter-spacing:-0.02em}
+.mono,.price,.num{font-family:'JetBrains Mono',monospace;letter-spacing:-0.03em}
+.gold{color:var(--gold)}
+a{color:inherit}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+.logo{font-size:19px;font-weight:700;letter-spacing:1px}
+.nav-links{display:flex;gap:22px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+
+/* LAYOUT */
+section{padding:72px 20px}
+section.alt{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto}
+.eyebrow{font-size:11px;font-weight:700;color:var(--gold-d);text-transform:uppercase;letter-spacing:1.6px;margin-bottom:10px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 40px}
+.sec-head h2{font-size:36px;font-weight:700;line-height:1.15;margin-bottom:12px}
+.sec-head p{color:var(--muted);font-size:16px}
+.step{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;margin-bottom:12px}
+
+/* HERO */
+.hero{text-align:center;padding:84px 20px 64px;max-width:780px;margin:0 auto}
+.hero h1{font-size:50px;font-weight:700;line-height:1.08;margin-bottom:18px}
+.hero p{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px}
+.chip{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);padding:7px 14px;border-radius:999px;text-decoration:none}
+.chip:hover{border-color:var(--gold)}
+
+/* GRIDS + CARDS */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.card h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px}
+.strat-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}
+.st-btn{cursor:pointer;text-align:left;border:1.5px solid rgba(128,128,128,.28);background:#fff;border-radius:14px;padding:14px 16px;font:inherit;color:inherit;transition:all .15s}
+.st-btn b{display:block;font-size:17px;margin-bottom:2px}
+.st-btn span{display:block;font-size:12px;opacity:.65}
+.st-btn:hover{border-color:#D9B24C}
+.st-btn.on{border-color:#D9B24C;background:linear-gradient(135deg,#B8902B,#EBCF72 55%,#B8902B);color:#0A0F1A}
+.st-btn.on span{opacity:.85}
+#strategies .card[hidden]{display:none}
+#strategies .grid.g4{display:flex;flex-wrap:wrap;justify-content:center}
+#strategies .grid.g4 .card{flex:1 1 220px;max-width:360px}
+@media (max-width:640px){.strat-tabs{grid-template-columns:1fr}}
+.card .icon{font-size:26px;margin-bottom:10px}
+.card.is-new{position:relative;border:2px solid var(--gold)}
+.sticker{position:absolute;top:-12px;right:-10px;background:var(--g);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:1.4px;padding:6px 12px;border-radius:999px;transform:rotate(8deg);box-shadow:0 6px 16px rgba(184,144,43,.35)}
+.card .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:rgba(184,144,43,.12);color:var(--gold-d);margin-bottom:10px}
+.card ul{list-style:none;margin-top:12px}
+.card li{font-size:13px;color:var(--ink-2);padding:4px 0 4px 18px;position:relative}
+.card li:before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.card .ex{margin-top:12px;font-size:13px;color:var(--ink-2);background:var(--soft);border-radius:10px;padding:10px 12px}
+
+/* TASKS */
+.tasks{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:t}
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px;box-shadow:var(--shadow)}
+.task .num{font-size:28px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.task h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.task p{font-size:13px;color:var(--muted)}
+
+/* ACADEMY / UNIVERSITY */
+.big{padding:32px}
+.big h3{font-size:24px}
+.big.featured{border:2px solid var(--gold);background:linear-gradient(180deg,#FFFDF7,#FFFFFF 220px)}
+
+.tag.new{background:var(--ink);color:#fff}
+.new-block{margin-top:40px;padding:32px;border:2px solid var(--gold);border-radius:22px;background:linear-gradient(180deg,#FFFDF7,#FFFFFF 260px)}
+.new-head{text-align:center;margin-bottom:24px}
+.new-head h3{font-size:28px;font-weight:700;margin:12px 0 6px;font-family:'General Sans','DM Sans',sans-serif;letter-spacing:-0.02em}
+.new-head p{color:var(--muted)}
+.new-pill{display:inline-block;background:var(--g);color:var(--ink);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;padding:7px 16px;border-radius:999px}
+@media (max-width:640px){.new-block{padding:20px 14px}.new-head h3{font-size:22px}}
+/* PACKAGES */
+.pkgs{display:grid;gap:16px;align-items:start}
+.pkgs.five{grid-template-columns:repeat(5,1fr)}
+.pkgs.four{grid-template-columns:repeat(4,1fr)}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 20px;box-shadow:var(--shadow);position:relative}
+.pkg.featured{border:2px solid var(--gold);background:linear-gradient(180deg,#FFFDF7,#FFFFFF 220px)}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--g);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:5px 14px;border-radius:20px;white-space:nowrap}
+.pkg-tier{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:1.4px;margin-bottom:6px}
+.pkg-name{font-size:22px;font-weight:700;margin-bottom:6px}
+.price{font-size:28px;font-weight:700}
+.price small{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}
+.pkg-who{font-size:13px;color:var(--muted);margin:10px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.pkg-label{font-size:10px;font-weight:700;color:var(--gold-d);text-transform:uppercase;letter-spacing:1.4px;margin:14px 0 6px}
+.pkg ul{list-style:none}
+.pkg li{font-size:13px;color:var(--ink-2);padding:4px 0 4px 20px;position:relative}
+.pkg li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.pkg li.no{color:#B4BED0}
+.pkg li.no:before{content:"–";color:#C7CFDC}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold-d);background:#FFFDF7;font-weight:700}
+td:first-child{font-weight:600;color:var(--ink)}
+td{color:var(--ink-2)}
+tr:last-child td{border-bottom:none}
+.y{color:var(--green);font-weight:700}
+.n{color:#C7CFDC}
+
+/* CREDITS */
+.rate{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:32px}
+.rate .card{text-align:center;min-width:200px;flex:1}
+.rate .num{font-size:34px;font-weight:700;color:var(--ink)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.callout{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--ink-2);margin-top:20px}
+
+footer{padding:40px 20px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+@media (max-width:980px){
+  .g4,.tasks,.pkgs.five,.pkgs.four{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .nav{padding:12px 16px}.nav-links{display:none}
+  section{padding:52px 16px}
+  .hero{padding:56px 16px 44px}.hero h1{font-size:34px}.hero p{font-size:16px}
+  .sec-head h2{font-size:28px}
+  .g2,.g3,.g4,.tasks,.pkgs.five,.pkgs.four{grid-template-columns:1fr}
+  .big{padding:24px}
+}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.nav{position:static}}
+
+/* CLOSER DECK ADDITIONS */
+.pkgs.three{grid-template-columns:repeat(3,1fr);max-width:1040px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.stp .num{font-size:13px;font-weight:700;color:var(--gold-d);letter-spacing:1px;margin-bottom:6px}
+.stp h3{font-size:16px;margin-bottom:4px}.stp p{font-size:13px;color:var(--muted)}
+.trust{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.trust div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;text-align:center;box-shadow:var(--shadow)}
+.trust b{display:block;font-family:'JetBrains Mono',monospace;font-size:20px}
+.trust span{font-size:12px;color:var(--muted)}
+/* ENTERPRISE DARK */
+.ent{background:#0A1628;color:#E8ECF4;border:none}
+.ent .eyebrow{color:#EBCF72}
+.ent .sec-head h2{color:#fff}.ent .sec-head p{color:#A9B6CC}
+.ent .gold{color:#EBCF72}
+.ent .card{background:#11213B;border:1px solid rgba(235,207,114,.18);box-shadow:none}
+.ent .card h3{color:#fff}.ent .card p{color:#A9B6CC}
+.ent .card li{color:#D5DCE8}
+.ent .card .tag{background:rgba(235,207,114,.14);color:#EBCF72}
+.ent-price{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#11213B,#16294A);border:2px solid #C9A13B;border-radius:22px;padding:28px;margin-bottom:22px}
+.ent-price .price{font-size:40px;color:#fff}
+.ent-price .price small{color:#A9B6CC;font-size:15px}
+.ent-price .who{color:#A9B6CC;max-width:480px;font-size:15px}
+.ent-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.ent-stats div{background:#11213B;border:1px solid rgba(235,207,114,.18);border-radius:16px;padding:18px;text-align:center}
+.ent-stats b{display:block;font-family:'JetBrains Mono',monospace;font-size:26px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ent-stats span{font-size:12px;color:#A9B6CC}
+.ent table{background:transparent}
+.ent .tbl-wrap{background:#11213B;border-color:rgba(235,207,114,.18)}
+.ent th{background:#0E1C33;color:#EBCF72;border-color:rgba(255,255,255,.08)}
+.ent td{color:#D5DCE8;border-color:rgba(255,255,255,.08)}.ent td:first-child{color:#fff}
+.ent .callout{background:#11213B;border-color:rgba(235,207,114,.18);border-left-color:#C9A13B;color:#D5DCE8}
+.disc{font-size:12px;color:var(--muted);max-width:820px;margin:18px auto 0;text-align:center}
+/* PROOF */
+.ap-proof{margin-top:28px}
+.ap-proof h4{font-size:18px;font-weight:700;text-align:center;margin-bottom:4px;font-family:'General Sans','DM Sans',sans-serif}
+.ap-proof .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:16px}
+.shots{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;align-items:flex-start}
+.shots .shot{flex:0 1 310px}
+.shot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow)}
+.shot img{width:100%;display:block;border-radius:9px}
+.shot span{display:block;font-size:14px;font-weight:600;color:var(--ink-2)!important;color:var(--muted);padding:8px 4px 2px;text-align:center}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.story{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.story button{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:4/5;background:#0A1628}
+.story button img{width:100%;height:100%;object-fit:cover;display:block}
+.story .play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.story .body{padding:16px 18px 20px}
+.story .res{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:var(--gold-d);margin-bottom:4px}
+.story h3{font-size:18px;margin-bottom:6px}
+.story p{font-size:14px;color:var(--ink-2)}
+.vmodal{position:fixed;inset:0;background:rgba(6,12,24,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.vmodal.on{display:flex}
+.vmodal .box{width:min(420px,100%);aspect-ratio:9/16;max-height:88vh;position:relative}
+.vmodal iframe{width:100%;height:100%;border:0;border-radius:14px;background:#000}
+.vmodal .x{position:absolute;top:-44px;right:0;background:#fff;border:none;border-radius:999px;padding:8px 14px;font:600 13px 'DM Sans',sans-serif;cursor:pointer}
+.coaches{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.coaches span{font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink-2)}
+@media (max-width:980px){.stories{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.shots .shot{flex:1 1 100%;max-width:420px}.stories{grid-template-columns:1fr}}
+.ap-video{margin-top:30px}
+.vwrap{width:min(340px,100%);aspect-ratio:9/16;margin:0 auto;border-radius:16px;overflow:hidden;background:#0A1628;box-shadow:var(--shadow)}
+.vwrap iframe{width:100%;height:100%;border:0;display:block}
+.pay{margin-top:24px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.pay-head{font-size:14px;color:var(--ink-2);margin-bottom:14px}
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pay-grid div{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;background:var(--soft)}
+.pay-grid .feat{border:2px solid var(--gold);background:#FFFDF7}
+.pay-grid span{display:block;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold-d)}
+.pay-grid b{display:block;font-family:'JetBrains Mono',monospace;font-size:28px;margin:4px 0}
+.pay-grid b small{font-size:13px;color:var(--muted);font-family:'DM Sans',sans-serif}
+.pay-grid em{font-style:normal;font-size:12px;color:var(--muted)}
+.pay-fine{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+@media (max-width:640px){.pay-grid{grid-template-columns:1fr}}
+.card.soon{position:relative;border:2px dashed var(--gold);background:#FFFDF7}
+.soon-tag{position:absolute;top:-12px;right:-10px;background:var(--ink);color:#EBCF72;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(6deg);box-shadow:0 6px 16px rgba(10,22,40,.25)}
+/* CLOSER NOTES */
+.cn{display:none;margin-top:14px;background:#FFF8E1;border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:13px;color:#5B4708;text-align:left}
+.cn b{color:#3D2F05}
+body.notes .cn{display:block}
+.ent .cn{background:#2A2410;color:#F3E2A6;border-color:#C9A13B}.ent .cn b{color:#fff}
+.nbtn{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:10px 16px;font:600 13px 'DM Sans',sans-serif;box-shadow:0 8px 24px rgba(10,22,40,.3);cursor:pointer;opacity:.35}
+.nbtn:hover,body.notes .nbtn{opacity:1}
+@media (max-width:980px){.pkgs.three,.steps,.ent-stats{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pkgs.three,.steps{grid-template-columns:1fr}.ent-price{padding:20px}.ent-price .price{font-size:32px}}
+@media print{.nbtn,.cn{display:none!important}}
+</style>
+<title>Tranchi Pricing Option 2</title>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">TRANCHI</div>
+  <div class="nav-links">
+    <a href="#packages">Packages</a>
+    <a href="#enterprise">Enterprise</a>
+    <a href="#credits">Credits</a>
+  </div>
+</nav>
+
+<!-- PACKAGES -->
+<section class="alt" id="packages">
+  <div class="wrap" style="max-width:1100px">
+    <div class="sec-head">
+      <div class="eyebrow">Packages</div>
+      <h2>Pick Your Starting Point</h2>
+      <p>Every package includes lifetime software access and future updates.</p>
+      <div class="cn"><b>No prices yet:</b> walk through what each package includes first. Prices come at "Ways to pay" below. <b>Order:</b> show Premium first, then Operator, then Starter only if money is the blocker. Ask: "Which one fits where you are right now?" and then stop talking.</div>
+    </div>
+    <div class="pkgs three">
+
+      <div class="pkg">
+        <div class="pkg-tier">Make money first</div>
+        <div class="pkg-name">Starter</div>
+        <div class="pkg-who">No capital or experience needed. Learn to flip contracts and stack cash.</div>
+        <div class="pkg-label">Strategy</div>
+        <ul><li>Contract flipping (wholesaling)</li></ul>
+        <div class="pkg-label">Deals</div>
+        <ul><li>On-market</li><li>Motivated sellers</li><li class="no">Off-market</li></ul>
+        <div class="pkg-label">Forms of Tranchi</div>
+        <ul><li>Browse Deals + For You Page</li><li>Autopilot Ready For You Mode</li><li class="no">Autopilot Emails</li><li>Mentor Bot</li></ul>
+        <div class="pkg-label">Academy</div>
+        <ul><li>Wholesaling coach until your 1st wholesale deal closes</li><li>Onboarding specialist</li></ul>
+        <div class="pkg-label">University</div>
+        <ul><li>AI + wholesaling courses</li></ul>
+        <div class="pkg-label">Credits</div>
+        <ul><li>200 a month</li></ul>
+      </div>
+
+      <div class="pkg featured">
+        <div class="badge">Most Popular</div>
+        <div class="pkg-tier">Make money + build wealth</div>
+        <div class="pkg-name">Operator</div>
+        <div class="pkg-who">All strategies, all deal types, full AI power.</div>
+        <div class="pkg-label">Strategies</div>
+        <ul><li>All 5 strategies</li></ul>
+        <div class="pkg-label">Deals</div>
+        <ul><li>On-market</li><li>Off-market</li><li>Motivated sellers</li></ul>
+        <div class="pkg-label">Forms of Tranchi</div>
+        <ul><li>All 4 forms</li><li>Autopilot Emails (50/day)</li><li>Autopilot Ready For You Mode</li><li class="no">Autopilot Blast texting (Enterprise only)</li></ul>
+        <div class="pkg-label">Academy</div>
+        <ul><li>Strategy-matched coach until 3 deals close</li><li>Assigned AI software trainer, 1-on-1 Zoom or email</li></ul>
+        <div class="pkg-label">University</div>
+        <ul><li>Full 40+ hour library</li><li>Daily live trainings</li></ul>
+        <div class="pkg-label">Also</div>
+        <ul><li>Lending network</li></ul>
+        <div class="pkg-label">Credits</div>
+        <ul><li>1,000 a month</li></ul>
+      </div>
+
+      <div class="pkg">
+        <div class="pkg-tier">Maximum support</div>
+        <div class="pkg-name">Premium</div>
+        <div class="pkg-who">Everything in Operator, with more hand-holding and more AI power.</div>
+        <div class="pkg-label">Strategies</div>
+        <ul><li>All 5 strategies</li></ul>
+        <div class="pkg-label">Deals</div>
+        <ul><li>All deal types</li></ul>
+        <div class="pkg-label">Forms of Tranchi</div>
+        <ul><li>All 4 forms</li><li>Autopilot Emails (100/day)</li><li>Autopilot Ready For You Mode</li><li class="no">Autopilot Blast texting (Enterprise only)</li></ul>
+        <div class="pkg-label">Academy</div>
+        <ul><li>Coaching until 5 deals close</li><li>More 1-on-1 support</li><li>Assigned AI software trainer</li></ul>
+        <div class="pkg-label">University</div>
+        <ul><li>Full library + daily live trainings</li></ul>
+        <div class="pkg-label">Also</div>
+        <ul><li>Lending network</li></ul>
+        <div class="pkg-label">Credits</div>
+        <ul><li>1,500 a month</li></ul>
+      </div>
+    </div>
+
+    <div style="margin-top:40px">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Compare</th><th>Starter</th><th>Operator</th><th>Premium</th></tr></thead>
+          <tbody>
+            <tr><td>Strategies</td><td>Contract flipping</td><td>All 5</td><td>All 5</td></tr>
+            <tr><td>On-market deals</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Motivated sellers</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Off-market deals</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Deal analyses + offers</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><td>For You Page</td><td>Every 2–3 days</td><td>Daily</td><td>Daily</td></tr>
+            <tr><td>Autopilot Ready For You Mode</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Autopilot Emails</td><td class="n">–</td><td>50/day</td><td>100/day</td></tr>
+            <tr><td>Hand-holding</td><td>1st wholesale deal</td><td>3 deals</td><td>5 deals</td></tr>
+            <tr><td>AI software trainer</td><td>Onboarding</td><td>Assigned, 1-on-1</td><td>Assigned, 1-on-1</td></tr>
+            <tr><td>University</td><td>AI + wholesaling</td><td>Full + daily live</td><td>Full + daily live</td></tr>
+            <tr><td>Lending network</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Credits / month</td><td>200</td><td>1,000</td><td>1,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pay">
+      <div class="pay-head"><b>Ways to pay:</b> pay in full.</div>
+      <div class="pay-grid">
+        <div><span>Starter</span><b>$5,000</b><em>Paid in full</em></div>
+        <div class="feat"><span>Operator</span><b>$8,500</b><em>Paid in full</em></div>
+        <div><span>Premium</span><b>$12,500</b><em>Paid in full</em></div>
+      </div>
+    </div>
+    <div class="cn"><b>Price reveal:</b> only now say the price. Say the full price, then stop talking. This option is pay in full only; there are no monthly payments or financing on this page.</div>
+  </div>
+</section>
+
+<!-- ENTERPRISE (DARK) -->
+<section class="ent" id="enterprise">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">For Established Investors</div>
+      <h2>Tranchi <span class="gold">Enterprise</span></h2>
+      <p>Tranchi custom-built for your market, branded to your business, and run by our team.</p>
+      <div class="cn"><b>Who it's for:</b> investors already doing deals who want more volume. If they have never done a deal, Enterprise is the wrong fit; go back to Operator or Premium.</div>
+    </div>
+
+    <div class="ent-price">
+      <div>
+        <div class="price">$7K–25K<small> / month</small></div>
+        <div class="who">Price is set on the call, based on market size, deal volume and deal type.</div>
+      </div>
+    </div>
+
+    <div class="ent-stats">
+      <div><b>144+</b><span>AI agents for your market</span></div>
+      <div><b>200+</b><span>owners reached a day</span></div>
+      <div><b>9</b><span>distress signals tracked</span></div>
+      <div><b>∞</b><span>AI credits</span></div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card">
+        <span class="tag">Find</span>
+        <h3>Your Zip Codes, Researched Deeply</h3>
+        <ul>
+          <li>Foreclosures and sheriff sales, with equity checked</li>
+          <li>Probate, bankruptcies, divorce filings</li>
+          <li>Unpaid taxes and bills, code violations, vacant homes</li>
+          <li>Commercial and multifamily deals</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Reach</span>
+        <h3>Outreach Under Your Brand</h3>
+        <ul>
+          <li>Autopilot Blast texting, 200+ a day</li>
+          <li>Autopilot Emails and Ready For You Mode</li>
+          <li>Follow-up based on each owner's situation</li>
+          <li>Live Hub map of distress across your market</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Support</span>
+        <h3>A Team Behind You</h3>
+        <ul>
+          <li>Dedicated account manager and engineer</li>
+          <li>Shared Slack channel with co-founders, tech and account support</li>
+          <li>Optional acquisition and disposition teams</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout"><b>Optional add-ons:</b> our acquisition team can negotiate and put deals under contract for you ($2K–5K per deal), and our disposition team can find the cash buyer (50% of the assignment fee). You only pay these on deals that close.</div>
+  </div>
+</section>
+
+<!-- CREDITS (SHORT) -->
+<section id="credits">
+  <div class="wrap" style="max-width:900px">
+    <div class="sec-head">
+      <div class="eyebrow">AI Credits</div>
+      <h2>How Credits Work</h2>
+      <p>Credits pay for work Tranchi does for you, like finding an owner's number or sending an offer. Browsing and analyzing deals are free.</p>
+      <div class="cn"><b>Must say:</b> "Autopilot is free to turn on, but it needs a card on file, saved by buying a $9.80 credit pack." Clients who hear this on the call don't dispute it later.</div>
+    </div>
+    <div class="rate">
+      <div class="card"><div class="num">49¢</div><p>per credit</p></div>
+      <div class="card"><div class="num">$9.80</div><p>first credit pack, puts a card on file for Autopilot</p></div>
+      <div class="card"><div class="num">You</div><p>set the daily spending limit</p></div>
+    </div>
+    <div class="tbl-wrap">
+      <table style="min-width:0">
+        <thead><tr><th>Included each month</th><th>Starter</th><th>Operator</th><th>Premium</th><th>Enterprise</th></tr></thead>
+        <tbody><tr><td>Credits</td><td>200</td><td>1,000</td><td>1,500</td><td>Unlimited</td></tr></tbody>
+      </table>
+    </div>
+    <p class="disc">Tranchi is software, coaching and education. It does not guarantee income or deals. Most clients have never done a deal before; results depend on your market, money, time and effort.</p>
+  </div>
+</section>
+
+<footer>
+  Munoz &amp; Ghezlan Capital · 4.6 ★ Google Reviews · A+ BBB<br>
+  Prices and credit costs as of December 2026 and may change.
+</footer>
+
+
+<button class="nbtn" id="nbtn" type="button">Closer notes</button>
+<script>
+(function(){var b=document.getElementById('nbtn');function t(){document.body.classList.toggle('notes');b.textContent=document.body.classList.contains('notes')?'Hide notes':'Closer notes'}
+b.addEventListener('click',t);document.addEventListener('keydown',function(e){if((e.key==='n'||e.key==='N')&&!e.metaKey&&!e.ctrlKey&&e.target.tagName!=='INPUT')t()})})();
+</script>
+</body>
+</html>
